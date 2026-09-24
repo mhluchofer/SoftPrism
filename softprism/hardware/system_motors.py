@@ -1,5 +1,5 @@
 # SystemMotors class, for managing the all motor's encoder at the SAME time
-from motor import Motor
+from model.motor import Motor
 
 
 class SystemMotors:
@@ -49,23 +49,21 @@ class SystemMotors:
     def getFilteredAmps(self, n_samples):
         return [motor.getFilteredAmps(n_samples) for motor in self.motorsArray]
 
-    def Setup_Velocity_Mode(self, vel):
+    def Setup_Velocity_Mode(self, acceleration, target):
         for motor in self.motorsArray:
-            motor.Setup_Velocity_Mode(vel)
- 
+            motor.Setup_Velocity_Mode(acceleration, target)
+
     def getVelocity(self):
         for motor in self.motorsArray:
             yield motor.getVelocity()
- 
+
     def Setup_Torque_Mode(self):
+
         for motor in self.motorsArray:
             motor.Setup_Torque_Mode()
     
     def setTorque(self, torqArray):
         assert self.numMotors == len(torqArray)
- 
+
         for i, torq in enumerate(torqArray):
-            # NOTE: fixed from motorsArray[i].setTorque(torq) -- Motor
-            # defines SetTorque (capital S), not setTorque; the original
-            # lowercase call raises AttributeError at runtime.
-            self.motorsArray[i].SetTorque(torq)
+            self.motorsArray[i].setTorque(torq)
