@@ -48,15 +48,14 @@ class TendonMotorBridge:
             if self.L0.shape != (3,):
                 raise ValueError("L0 must have shape (3,)")
 
+    def motor_angles_from_lengths(self, lengths):
+        lengths = np.asarray(lengths, dtype=float)
+
+        if lengths.shape != (3,):
+            raise ValueError("lengths must have shape (3,)")
+
+        return (self.L0 - lengths) / self.pulley_radius
+
     def motor_angles_from_q(self, q):
-        """
-        Desired motor angles for a target q = [theta, phi]:
-
-            theta_motor_i = (L0_i - L_i(q)) / r_pulley
-
-        Returns
-        -------
-        numpy.ndarray of shape (3,)
-        """
-        L = self.robot.actuation.tendon_lengths(q)
-        return (self.L0 - L) / self.pulley_radius
+        lengths = self.robot.actuation.tendon_lengths(q)
+        return self.motor_angles_from_lengths(lengths)

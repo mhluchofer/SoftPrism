@@ -33,18 +33,19 @@ def robot():
     geometry = Geometry(
         length=0.105,
         n_prisms=5,
-        prism_side=0.07,
-        prism_thickness=0.014,
-        backbone_radius=0.01,
+        prism_side=0.064,
+        prism_thickness=0.0145,
+        backbone_radius=0.01
     )
+
     material = Material(
         backbone_mass=0.03,
         prism_mass=0.01,
-        young_modulus=2e6,
+        young_modulus=2e6
     )
     actuationconfig = ActuationConfig(
         n_tendons=3,
-        tendon_distance=0.005,
+        tendon_distance=0.003,
     )
     return SoftPrism(geometry, material, actuationconfig)
 

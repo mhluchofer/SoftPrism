@@ -1,5 +1,5 @@
 # SystemMotors class, for managing the all motor's encoder at the SAME time
-from model.motor import Motor
+from softprism.hardware.motor import Motor
 
 
 class SystemMotors:
